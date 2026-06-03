@@ -1,0 +1,260 @@
+Do poRefLibXL.$addsheet("Test_Colors") Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$addsheet(): ",poRefLibXL.$geterrormessage()))
+	Quit method
+End If
+
+Do poRefLibXL.$addformat('Formato_Cores_1') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$addformat(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setfillpattern(kMCWFillPatternSolid) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setfillpattern(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setpatternforegroundcolor(kMCWColorCoralCF) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setpatternforegroundcolor(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writestr(1,1,'A') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$writestr(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$addformat('Formato_Cores_2') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$addformat(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setfillpattern(kMCWFillPatternSolid) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setfillpattern(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setpatternforegroundcolor(kMCWColorIvoryCF) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setpatternforegroundcolor(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writedate(2,2,11,8,2011) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$writedate(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$addformat('Formato_Cores_3') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$addformat(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setfillpattern(kMCWFillPatternSolid) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setfillpattern(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setpatternforegroundcolor(kMCWColorPinkCL) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setpatternforegroundcolor(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writenum(3,3,123.654) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$writenum(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$addformat('Formato_Cores_4') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$addformat(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setfillpattern(kMCWFillPatternSolid) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setfillpattern(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setpatternforegroundcolor(kMCWColorTurquoiseCL) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setpatternforegroundcolor(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writestr(4,4,'A') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$writestr(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$addformat('Formato_Cores_5') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$addformat(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setfillpattern(kMCWFillPatternSolid) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setfillpattern(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setpatternforegroundcolor(kMCWColorIceBlueCF) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setpatternforegroundcolor(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writestr(5,5,'A')
+
+Do poRefLibXL.$addformat('Formato_Cores_6') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$addformat(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setfillpattern(kMCWFillPatternSolid) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setfillpattern(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setpatternforegroundcolor(kMCWColorTealCL) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setpatternforegroundcolor(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writestr(6,6,'A') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$writestr(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$addformat('Formato_Cores_7') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$addformat(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setfillpattern(kMCWFillPatternSolid) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setfillpattern(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setpatternforegroundcolor(kMCWColorLime) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setpatternforegroundcolor(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writestr(7,7,'A') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$writestr(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$addformat('Formato_Cores_8') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$addformat(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setfillpattern(kMCWFillPatternSolid) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setfillpattern(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setpatternforegroundcolor(kMCWColorTan) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setpatternforegroundcolor(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writestr(8,8,'A') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$writestr(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$addformat('Formato_Cores_9') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$addformat(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setfillpattern(kMCWFillPatternSolid) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setfillpattern(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setpatternforegroundcolor(kMCWColorDarkRed) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setpatternforegroundcolor(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writestr(9,9,'A') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$writestr(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$addformat('Formato_Cores_10') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$addformat(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setfillpattern(kMCWFillPatternSolid) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setfillpattern(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setpatternforegroundcolor(kMCWColorSeaGreen) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setpatternforegroundcolor(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writestr(10,10,'A') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$writestr(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$addformat('Formato_Cores_11') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$addformat(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setfillpattern(kMCWFillPatternSolid) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setfillpattern(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setpatternforegroundcolor(kMCWColorOrange) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setpatternforegroundcolor(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writestr(11,11,'A') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$writestr(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$addformat('Formato_Cores_12') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$addformat(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setfillpattern(kMCWFillPatternSolid) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setfillpattern(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setpatternforegroundcolor(kMCWColorIndigo) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setpatternforegroundcolor(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writestr(12,12,'A') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$writestr(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$addformat('Formato_Cores_13') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$addformat(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setfillpattern(kMCWFillPatternSolid) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setfillpattern(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setpatternforegroundcolor(kMCWColorBlueGray) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setpatternforegroundcolor(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writestr(13,13,'A')
+Quit method

@@ -1,0 +1,28 @@
+Do $extobjects.MCWLibXL.$objects.LibXL.$newref() Returns lvoLibXL
+If not(lvoLibXL.$validref())
+	Do $ctask.$showmessage("Error when creating the LibXL object!")
+	Quit method
+End If
+
+Do lvoLibXL.$createxmlbook()
+
+Do code method _Content (lvoLibXL)
+Do code method _Formats (lvoLibXL)
+Do code method _FormatsDateTime (lvoLibXL)
+Do code method _Fonts (lvoLibXL)
+Do code method _Colors (lvoLibXL)
+Do code method _Info (lvoLibXL)
+
+Do FileOps.$putfilename(lvcFileName,"Select Excel File","Excel Files|*.xlsx") Returns lvbOk
+If lvbOk
+	Do lvoLibXL.$savebook(lvcFileName) Returns lvbOk
+	If not(lvbOk)
+		Do $ctask.$showmessage(con('Error saveing the file: ',lvoLibXL.$geterrormessage()))
+	End If
+End If
+
+Do lvoLibXL.$releasebook()
+Do lvoLibXL.$deleteref()
+
+Do $ctask.$showmessage("Tests finished!","Info",kMsgIcon)
+Quit method

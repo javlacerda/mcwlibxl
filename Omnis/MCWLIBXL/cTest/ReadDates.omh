@@ -1,0 +1,33 @@
+Do FileOps.$getfilename(lvcFileName,"Select Excel File","Excel Files|*.xlsx") Returns lvbOk
+If not(lvbOk)
+	Quit method kFalse
+End If
+
+Do lvoLibXL.$createxmlbook()
+
+Do lvoLibXL.$loadbook(lvcFileName) Returns lvbOk
+If not(lvbOk)
+	Do lvoLibXL.$geterrormessage() Returns lvcErrorMessage
+	Do lvoLibXL.$releasebook()
+	OK message Erro (Icon) {-[lvcErrorMessage]-}
+	Quit method
+End If
+
+Do lvoLibXL.$selectsheetbyindex(1)
+
+Do lvoLibXL.$readdate(1,1,lvnDay,lvnMonth,lvnYear) Returns lvbOk
+If not(lvbOk)
+	Do lvoLibXL.$geterrormessage() Returns lvcErrorMessage
+	Do lvoLibXL.$releasebook()
+	OK message Erro (Icon) {-[lvcErrorMessage]-}
+	Quit method
+End If
+
+Calculate lvdDateTime as dat(con(lvnDay,'/',lvnMonth,'/',lvnYear),'D/M/y')
+
+OK message {-[lvnDay]-[lvnMonth]-[lvnYear]-//-[lvdDateTime]-}
+
+Do lvoLibXL.$releasebook()
+
+Do $ctask.$showmessage("Tests finished!","Info",kMsgIcon)
+Quit method

@@ -1,0 +1,96 @@
+Do poRefLibXL.$addsheet("Test_Formats_Date_Time") Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$addsheet('Test_Formats_Date_Time'): ",poRefLibXL.$geterrormessage()))
+	Quit method
+End If
+
+Do poRefLibXL.$addformat('Format_Date_Time_1') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$addformat(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setalignv(kMCWAlignVCenter) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setalignv(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setborder(kMCWBorderStyleDouble) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setborder(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setbordercolor(kMCWColorTeal) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setbordercolor(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setfillpattern(kMCWFillPatternSolid) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setfillpattern(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setpatternforegroundcolor(kMCWColorBlueCL) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setpatternforegroundcolor(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$addfont('Bold_White') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$addfont(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setfontsize(20) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setfontsize(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setfontcolor(kMCWColorWhite) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setfontcolor(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setfontbold(kTrue) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setfontbold(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setformatfont('Bold_White') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setformatfont(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writestr(2,2,'Hello World!') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$writestr(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writedate(3,3,7,10,2015) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$writedate(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writenum(4,4,123.45) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$writenum(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writetime(5,5,12,13,14) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$writetime(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writedatetime(6,6,7,10,2015,12,13,14) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$writedatetime(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$unsetformat() Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$unsetformat(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writedate(10,10,7,10,2015) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$writedate(): ",poRefLibXL.$geterrormessage()))
+End If
+Quit method

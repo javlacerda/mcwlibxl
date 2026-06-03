@@ -1,0 +1,62 @@
+Do poRefLibXL.$getsheetnames(lvLstRegs) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$getsheetnames(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$selectsheetbyindex(1) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$selectsheetbyindex(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$getactivesheet(lvcNameActiveSheet) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$getactivesheet(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$selectsheet(lvcNameActiveSheet) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$selectsheet(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$getactivesheetindex(lvnNumActiveSheet) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$getactivesheetindex(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$getfirstrow(lvnFirstRow) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$getfirstrow(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$getlastrow(lvnLastRow) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$getlastrow(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$getfirstcol(lvnFirstCol) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$getfirstcol(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$getlastcol(lvnLastCol) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$getlastcol(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Begin text block
+Line:N.º of Sheets: [lvLstRegs.$linecount]
+Line:
+Line:Actual Sheet
+Line:   Name: [lvcNameActiveSheet]
+Line:   Index: [lvnNumActiveSheet]
+Line:
+Line:   First Line: [lvnFirstRow]
+Line:   Last Line: [lvnLastRow]
+Line:
+Line:   First Column: [lvnFirstCol]
+Line:   Last Column: [lvnLastCol]
+End text block
+Get text block lvcMsg
+
+Do $ctask.$showmessage(lvcMsg,"Info")
+Quit method

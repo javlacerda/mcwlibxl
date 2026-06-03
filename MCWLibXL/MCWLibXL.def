@@ -1,0 +1,4 @@
+LIBRARY MCWLibXL
+EXPORTS 
+MCWLibXLWndProc  @1
+ 

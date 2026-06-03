@@ -1,0 +1,33 @@
+# Do lvoLibXL.$createbook() ## For XLS Files
+Do lvoLibXL.$createxmlbook() ## For XLSX Files
+
+Do lvoLibXL.$addsheet('The_Sheet')
+Do lvoLibXL.$addsheet('The_Sheet') Returns lvbOk ## Should return error because the name of the new sheet already exists
+If not(lvbOk)
+	Do $ctask.$showmessage(lvoLibXL.$geterrormessage())
+End If
+
+Do lvoLibXL.$writestr(2,3,'Hello World!') ## Writes a string on line 2, columna 3
+Do lvoLibXL.$writestr(4,6,'Test')
+Do lvoLibXL.$writenum(6,1,123.456)
+Do lvoLibXL.$writenum(7,1,123)
+Do lvoLibXL.$writenum(8,1,123.4)
+Do lvoLibXL.$writenum(9,1,123.456789)
+
+Do lvoLibXL.$writeformula(10,1,'SUM(A6:A9)')
+
+Do lvoLibXL.$writebool(15,1,kTrue)
+Do lvoLibXL.$writebool(16,1,kFalse)
+
+Do FileOps.$splitpathname(sys(10),lvcDrive,lvcDirectory)
+Calculate lvcFileName as con(lvcDrive,lvcDirectory,"TestLibXL.xlsx")
+
+Do lvoLibXL.$savebook(lvcFileName) Returns lvbOk
+If not(lvbOk)
+	Do lvoLibXL.$geterrormessage() Returns lvcErrorMessage
+	Do $ctask.$showmessage(con('Error creating file: //',lvcErrorMessage))
+End If
+
+Do lvoLibXL.$releasebook() ## Clears memory
+Do $ctask.$showmessage("Tests finished!","Info",kMsgIcon)
+Quit method

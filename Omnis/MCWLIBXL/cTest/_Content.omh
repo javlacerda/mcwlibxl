@@ -1,0 +1,120 @@
+Do poRefLibXL.$addsheet("Normal_Text") Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con('$addsheet(): ',poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$selectsheetbyindex(1) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con('$selectsheetbyindex(1): ',poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writestr(1,1,'Hello World!') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con('$writestr: ',poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writestr(2,2,'Test LibXL') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con('$writestr: ',poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writenum(6,1,123.456) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con('$writenum: ',poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writenum(7,1,123) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con('$writenum: ',poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writenum(8,1,123.4) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con('$writenum: ',poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writenum(9,1,123.456789) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con('$writenum: ',poRefLibXL.$geterrormessage()))
+End If
+
+Calculate lvcStri as "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+For lvnLoop from 1 to 5 step 1
+	Calculate lvcStri as con(lvcStri,lvcStri)
+End For
+
+Do poRefLibXL.$writestr(2,8,lvcStri) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con('$writestr: ',poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writestr(3,8,'ÁÉÍÓÚáéíóú') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con('$writestr: ',poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writestr(4,8,'ÀÈÌÒÙàèìòù') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con('$writestr: ',poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writestr(5,8,'ÃÕãõ') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con('$writestr: ',poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writestr(6,8,'ÂÊÎÔÛâêîôû') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con('$writestr: ',poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writestr(7,8,"~^´`«»<>-_.:,;ºªçÇ") Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con('$writestr: ',poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writestr(8,8,"\|!#$%&/()='?") Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con('$writestr: ',poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writestr(9,8,'+-/*') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con('$writestr: ',poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writeformula(10,1,'SUM(A6:A9)') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con('$writeformula: ',poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writebool(15,1,kTrue) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con('$writebool: ',poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writebool(16,1,kFalse) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con('$writebool: ',poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writedate(20,2,9,10,1973) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con('$writedate: ',poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writedatetime(21,2,9,10,1973,11,12,13) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con('$writedatetime: ',poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$insertrow(1,1) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con('$insertrow(1,1): ',poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$insertcol(1,1) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con('$insertcol(1,1): ',poRefLibXL.$geterrormessage()))
+End If
+Quit method

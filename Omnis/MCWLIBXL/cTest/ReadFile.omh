@@ -1,0 +1,46 @@
+Do FileOps.$getfilename(lvcFileName,"Select Excel File","Excel Files|*.xlsx") Returns lvbOk
+If not(lvbOk)
+	Quit method kFalse
+End If
+
+Do lvoLibXL.$createxmlbook()
+Do lvoLibXL.$loadbook(lvcFileName) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(lvoLibXL.$geterrormessage())
+End If
+
+Do lvoLibXL.$selectsheet("Invalid_Sheet") Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(lvoLibXL.$geterrormessage())
+End If
+
+Do lvoLibXL.$selectsheetbyindex(1) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(lvoLibXL.$geterrormessage())
+End If
+
+Do lvoLibXL.$readstr(2,1,lvcText) Returns lvbOk
+If not(lvbOk)
+	Do lvoLibXL.$geterrormessage() Returns lvcErrorMessage
+	Do lvoLibXL.$releasebook()
+	Do $ctask.$showmessage(lvcErrorMessage)
+End If
+
+Do $ctask.$showmessage(con("Value read:",lvcText))
+
+Do lvoLibXL.$readnum(2,3,lvnInteger) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(lvoLibXL.$geterrormessage())
+End If
+
+Do $ctask.$showmessage(con("Value read:",lvnInteger))
+
+Do lvoLibXL.$getsheetnames(lvLstTabs) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(lvoLibXL.$geterrormessage())
+End If
+
+Do lvoLibXL.$releasebook()
+
+Do $ctask.$showmessage("Tests finished!","Info",kMsgIcon)
+Quit method

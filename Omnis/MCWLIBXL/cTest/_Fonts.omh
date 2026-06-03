@@ -1,0 +1,76 @@
+Do poRefLibXL.$addsheet("Test_Fonts") Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$addsheet(): ",poRefLibXL.$geterrormessage()))
+	Quit method
+End If
+
+Do poRefLibXL.$addfont('Times_New_Roman_Bold') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$addfont(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setfontname('Times New Roman') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setfontname(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setfontsize(20) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setfontsize(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setfontcolor(kMCWColorDarkRed) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setfontcolor(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setfontbold(kTrue) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setfontbold(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setfontitalic(kTrue) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setfontitalic(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setfontunderline(kTrue) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setfontunderline(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$addformat('Format_Font_1') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$addformat(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setalignh(kMCWAlignHCenter) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setalignh(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setalignv(kMCWAlignVCenter) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setalignv(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setformatfont('Times_New_Roman_Bold') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setformatfont(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setrotation(45) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setrotation(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$writestr(2,3,'Hello World!') Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$writestr(): ",poRefLibXL.$geterrormessage()))
+End If
+
+Do poRefLibXL.$setdisplaygridlines(kFalse) Returns lvbOk
+If not(lvbOk)
+	Do $ctask.$showmessage(con("$setdisplaygridlines(): ",poRefLibXL.$geterrormessage()))
+End If
+Quit method
