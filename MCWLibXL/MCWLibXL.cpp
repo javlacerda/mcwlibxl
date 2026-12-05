@@ -648,7 +648,7 @@ qbool CLibXL::methodCall(EXTCompInfo *pEci)
    }
 
    EXTfldval rtnVal;
-   rtnVal.setLong(rtnCode);
+   rtnVal.setBool((rtnCode == qtrue) ? preBoolTrue : preBoolFalse);
    ECOaddParam(pEci, &rtnVal);
    return rtnCode;
 }
