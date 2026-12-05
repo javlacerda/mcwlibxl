@@ -1000,7 +1000,6 @@ qbool CLibXL::writeDate(EXTCompInfo *pEci)
    int ano;
    int mes;
    int dia;
-   std::wstring formula;
 
    if (!getIntFromEXTCompInfo(pEci, 1, lin) 
       || !getIntFromEXTCompInfo(pEci, 2, col) 
@@ -1039,7 +1038,6 @@ qbool CLibXL::writeTime(EXTCompInfo *pEci)
    int hora;
    int minuto;
    int segundo;
-   std::wstring formula;
 
    if (!getIntFromEXTCompInfo(pEci, 1, lin)
       || !getIntFromEXTCompInfo(pEci, 2, col)
@@ -1083,7 +1081,6 @@ qbool CLibXL::writeDateTime(EXTCompInfo *pEci)
    int hora;
    int minuto;
    int segundo;
-   std::wstring formula;
 
    if (!getIntFromEXTCompInfo(pEci, 1, lin)
       || !getIntFromEXTCompInfo(pEci, 2, col)
@@ -1118,40 +1115,6 @@ qbool CLibXL::writeDateTime(EXTCompInfo *pEci)
 ** Read a string from a cell in the active sheet.
 ** Since a string can hold any type of value, cell content is read taking into account
 ** its type (unlike the other readXXX methods, where the cell type must match the expected type).
-
-    if (!verifBookSheet())
-        return qfalse;
-
-    int lin;
-    int col;
-
-    if (!getIntFromEXTCompInfo(pEci, 1, lin) || !getIntFromEXTCompInfo(pEci, 2, col))
-    {
-        msgErro = "Cannot read cell data because not all parameters were provided.";
-        return qfalse;
-    }
-
-    libxl::CellType ct = sheet->cellType(lin - 1, col - 1);
-    if (ct != libxl::CELLTYPE_STRING)
-    {
-        msgErro = "Cannot read cell data because it does not contain String type data.";
-        return qfalse;
-    }
-
-    mcw_string valor = sheet->readStr(lin - 1, col - 1);
-    if (!verifErrorMessage())
-    {
-        calcMsgErro();
-        return qfalse;
-    }
-
-    if (!setChar(pEci, 3, valor))
-    {
-        msgErro = "Cannot read cell data because not all parameters were provided.";
-        return qfalse;
-    }
-
-    return qtrue;
 */
 qbool CLibXL::readStr(EXTCompInfo *pEci)
 {
@@ -1576,23 +1539,6 @@ void CLibXL::createFormats()
    formatDateTime = book->addFormat();
    formatDateTime->setNumFormat(libxl::NUMFORMAT_CUSTOM_MDYYYY_HMM);
 }
-
-/*
-** Copy a double variable into the EXTCompInfo structure
-*/
-//template <typename T>
-//bool CLibXL::setNum(EXTCompInfo *pEci, const qshort paramID, const T valor)
-//{
-//   EXTParamInfo *param = ECOfindParamNum(pEci, paramID);
-//   if (!param)
-//      return false;
-//
-//   EXTfldval paramValor(reinterpret_cast<qfldval>(param->mData));
-//
-//   paramValor.setNum(valor);
-//   ECOsetParameterChanged(pEci, paramID);
-//   return true;
-//}
 
 /*
 ** Return the list of sheets in the active book
