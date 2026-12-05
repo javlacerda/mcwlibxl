@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <sstream>
 #include <iomanip>
+#include <iterator>
 
 #include "basics.h"
 #include "dmconst.he"
@@ -14,60 +15,159 @@
 /*
 ** List of objects provided by the xcomp
 */
-ECOobject libXLObjects[cObject_Count] =
+ECOobject libXLObjects[] =
 {
     {cObject_LibXL, 2000, 0, 0}
 };
 
-/*
-** Params information
-*/
-ECOparam libXLParams[] =
-{
-   {7000, fftCharacter, 0, 0},
+constexpr qshort cObjects_Count = static_cast<qshort>(std::size(libXLObjects));
 
+/*
+** Params information (one array per method)
+*/
+ECOparam paramsSaveBook[] =
+{
+   {7000, fftCharacter, 0, 0}
+};
+
+ECOparam paramsLoadBook[] =
+{
+   {7000, fftCharacter, 0, 0}
+};
+
+ECOparam paramsAddSheet[] =
+{
+   {7000, fftCharacter, 0, 0}
+};
+
+ECOparam paramsSelectSheet[] =
+{
+   {7000, fftCharacter, 0, 0}
+};
+
+ECOparam paramsWriteStr[] =
+{
    {7001, fftInteger,   0, 0},
    {7002, fftInteger,   0, 0},
-   {7003, fftCharacter, 0, 0},
+   {7003, fftCharacter, 0, 0}
+};
 
+ECOparam paramsReadStr[] =
+{
+   {7001, fftInteger,   0, 0},
+   {7002, fftInteger,   0, 0},
+   {7003, fftCharacter, 0, 0}
+};
+
+ECOparam paramsWriteFormula[] =
+{
+   {7001, fftInteger,   0, 0},
+   {7002, fftInteger,   0, 0},
+   {7003, fftCharacter, 0, 0}
+};
+
+ECOparam paramsWriteNum[] =
+{
    {7004, fftInteger,   0, 0},
    {7005, fftInteger,   0, 0},
-   {7006, fftNumber,    0, 0},
+   {7006, fftNumber,    0, 0}
+};
 
+ECOparam paramsReadNum[] =
+{
+   {7004, fftInteger,   0, 0},
+   {7005, fftInteger,   0, 0},
+   {7006, fftNumber,    0, 0}
+};
+
+ECOparam paramsWriteBool[] =
+{
    {7007, fftInteger,   0, 0},
    {7008, fftInteger,   0, 0},
-   {7009, fftBoolean,   0, 0},
+   {7009, fftBoolean,   0, 0}
+};
 
-   {7010, fftInteger,   0, 0},
-   {7011, fftInteger,   0, 0},
+ECOparam paramsReadBool[] =
+{
+   {7007, fftInteger,   0, 0},
+   {7008, fftInteger,   0, 0},
+   {7009, fftBoolean,   0, 0}
+};
 
-   {7012, fftInteger,   0, 0}, // cWriteDateFunction, cReadDateFunction
+ECOparam paramsWriteDate[] =
+{
+   {7012, fftInteger,   0, 0},
    {7013, fftInteger,   0, 0},
    {7014, fftInteger,   0, 0},
    {7015, fftInteger,   0, 0},
-   {7016, fftInteger,   0, 0},
+   {7016, fftInteger,   0, 0}
+};
 
-   {7017, fftInteger,   0, 0}, // cWriteTimeFunction, cReadTimeFunction
+ECOparam paramsReadDate[] =
+{
+   {7012, fftInteger,   0, 0},
+   {7013, fftInteger,   0, 0},
+   {7014, fftInteger,   0, 0},
+   {7015, fftInteger,   0, 0},
+   {7016, fftInteger,   0, 0}
+};
+
+ECOparam paramsWriteTime[] =
+{
+   {7017, fftInteger,   0, 0},
    {7018, fftInteger,   0, 0},
    {7019, fftInteger,   0, 0},
    {7020, fftInteger,   0, 0},
-   {7021, fftInteger,   0, 0},
+   {7021, fftInteger,   0, 0}
+};
 
-   {7022, fftInteger,   0, 0}, // cWriteDateTimeFunction, cReadDateTimeFunction
+ECOparam paramsReadTime[] =
+{
+   {7017, fftInteger,   0, 0},
+   {7018, fftInteger,   0, 0},
+   {7019, fftInteger,   0, 0},
+   {7020, fftInteger,   0, 0},
+   {7021, fftInteger,   0, 0}
+};
+
+ECOparam paramsWriteDateTime[] =
+{
+   {7022, fftInteger,   0, 0},
    {7023, fftInteger,   0, 0},
    {7024, fftInteger,   0, 0},
    {7025, fftInteger,   0, 0},
    {7026, fftInteger,   0, 0},
    {7027, fftInteger,   0, 0},
    {7028, fftInteger,   0, 0},
-   {7029, fftInteger,   0, 0},
+   {7029, fftInteger,   0, 0}
+};
 
-   {7030, fftList,      0, 0}, // cGetSheetnamesFunction
+ECOparam paramsReadDateTime[] =
+{
+   {7022, fftInteger,   0, 0},
+   {7023, fftInteger,   0, 0},
+   {7024, fftInteger,   0, 0},
+   {7025, fftInteger,   0, 0},
+   {7026, fftInteger,   0, 0},
+   {7027, fftInteger,   0, 0},
+   {7028, fftInteger,   0, 0},
+   {7029, fftInteger,   0, 0}
+};
 
-   {7031, fftInteger,   0, 0}, // cInsertRowFunction
-   {7032, fftInteger,   0, 0},
+ECOparam paramsGetSheetNames[] =
+{
+   {7030, fftList,      0, 0}
+};
 
-   {7033, fftInteger,   0, 0}, // cInsertColFunction
+ECOparam paramsInsertRow[] =
+{
+   {7031, fftInteger,   0, 0},
+   {7032, fftInteger,   0, 0}
+};
+
+ECOparam paramsInsertCol[] =
+{
+   {7033, fftInteger,   0, 0},
    {7034, fftInteger,   0, 0}
 };
 
@@ -114,7 +214,12 @@ ECOparam paramsSetBorderColor[] =
    {7045, fftInteger,   0, 0}
 };
 
-ECOparam paramsSetPatternColor[] =
+ECOparam paramsSetPatternForegroundColor[] =
+{
+   {7046, fftInteger,   0, 0}
+};
+
+ECOparam paramsSetPatternBackgroundColor[] =
 {
    {7046, fftInteger,   0, 0}
 };
@@ -154,9 +259,19 @@ ECOparam paramsSetFontColor[] =
    {7053, fftInteger,   0, 0}
 };
 
-ECOparam paramsSetFontItalicBoldUnderline[] =
+ECOparam paramsSetFontItalic[] =
 {
-   {7054, fftBoolean, 0, 0}
+   {7054, fftBoolean,   0, 0}
+};
+
+ECOparam paramsSetFontBold[] =
+{
+   {7054, fftBoolean,   0, 0}
+};
+
+ECOparam paramsSetFontUnderline[] =
+{
+   {7054, fftBoolean,   0, 0}
 };
 
 ECOparam paramsSetDisplayGridLines[] =
@@ -186,76 +301,86 @@ ECOparam paramsGetActiveSheetIndex[] =
    {7059, fftInteger,   0, 0}
 };
 
-ECOparam paramsGetRow[] =
+ECOparam paramsGetFirstRow[] =
 {
    {7060, fftInteger,   0, 0}
 };
 
-ECOparam paramsGetCol[] =
+ECOparam paramsGetLastRow[] =
+{
+   {7060, fftInteger,   0, 0}
+};
+
+ECOparam paramsGetFirstCol[] =
+{
+   {7061, fftInteger,   0, 0}
+};
+
+ECOparam paramsGetLastCol[] =
 {
    {7061, fftInteger,   0, 0}
 };
 
 ECOmethodEvent libXLFuncs[] =
 {
-   {cCreateBookFunction,                6000, fftBoolean,   1, &libXLParams[0],              0, 0},
-   {cCreateXMLBookFunction,             6001, fftBoolean,   1, &libXLParams[0],              0, 0},
-   {cReleaseBookFunction,               6002, 0,            0, 0,                            0, 0},
-   {cSaveBookFunction,                  6003, fftBoolean,   1, &libXLParams[0],              0, 0},
-   {cAddSheetFunction,                  6004, fftBoolean,   1, &libXLParams[0],              0, 0},
-   {cWriteStrFunction,                  6005, fftBoolean,   3, &libXLParams[1],              0, 0},
-   {cWriteNumFunction,                  6006, fftBoolean,   3, &libXLParams[4],              0, 0},
-   {cWriteBoolFunction,                 6007, fftBoolean,   3, &libXLParams[7],              0, 0},
-   {cWriteFormulaFunction,              6008, fftBoolean,   3, &libXLParams[1],              0, 0},
-   {cGetErrorMessageFunction,           6009, fftCharacter, 0, 0,                            0, 0},
-   {cLoadBookFunction,                  6010, fftBoolean,   1, &libXLParams[0],              0, 0},
-   {cSelectSheetFunction,               6011, fftBoolean,   1, &libXLParams[0],              0, 0},
-   {cReadStrFunction,                   6012, fftBoolean,   3, &libXLParams[1],              0, 0},
-   {cReadNumFunction,                   6013, fftBoolean,   3, &libXLParams[4],              0, 0},
-   {cReadBoolFunction,                  6014, fftBoolean,   3, &libXLParams[7],              0, 0},
-   {cGetCellTypeFunction,               6015, fftBoolean,   3, &paramsGetCellType[0],        0, 0},
-   {cWriteDateFunction,                 6016, fftBoolean,   5, &libXLParams[12],             0, 0},
-   {cWriteTimeFunction,                 6017, fftBoolean,   5, &libXLParams[17],             0, 0},
-   {cWriteDateTimeFunction,             6018, fftBoolean,   8, &libXLParams[22],             0, 0},
-   {cReadDateFunction,                  6019, fftBoolean,   5, &libXLParams[12],             0, 0},
-   {cReadTimeFunction,                  6020, fftBoolean,   5, &libXLParams[17],             0, 0},
-   {cReadDateTimeFunction,              6021, fftBoolean,   8, &libXLParams[22],             0, 0},
-   {cGetSheetNamesFunction,             6022, fftBoolean,   1, &libXLParams[30],             0, 0},
-   {cInsertRowFunction,                 6023, fftBoolean,   2, &libXLParams[31],             0, 0},
-   {cInsertColFunction,                 6024, fftBoolean,   2, &libXLParams[33],             0, 0},
-   {cSelectSheetByIndexFunction,        6025, fftBoolean,   1, &paramsSelectSheetByIndex[0], 0, 0},
-   {cAddFormatFunction,                 6026, fftBoolean,   1, &paramsAddFormat[0],          0, 0},
-   {cSetFormatFunction,                 6027, fftBoolean,   1, &paramsSetFormat[0],          0, 0},
-   {cUnsetFormatFunction,               6028, 0,            0, 0,                            0, 0},
-   {cSetAlignHFunction,                 6029, fftBoolean,   1, &paramsSetAlignH[0],          0, 0},
-   {cSetAlignVFunction,                 6030, fftBoolean,   1, &paramsSetAlignV[0],          0, 0},
-   {cSetBorderFunction,                 6031, fftBoolean,   1, &paramsSetBorder[0],          0, 0},
-   {cSetBorderColorFunction,            6032, fftBoolean,   1, &paramsSetBorderColor[0],     0, 0},
-   {cSetBorderSidesFunction,            6033, fftBoolean,   4, &paramsSetBorderSides[0],     0, 0},
-   {cSetPatternForegroundColorFunction, 6034, fftBoolean,   1, &paramsSetPatternColor[0],    0, 0},
-   {cSetPatternBackgroundColorFunction, 6035, fftBoolean,   1, &paramsSetPatternColor[0],    0, 0},
-   {cSetFillPatternFunction,            6036, fftBoolean,   1, &paramsSetFillPattern[0],     0, 0},
-   {cAddFontFunction,                   6037, fftBoolean,   1, &paramsAddFont[0],            0, 0},
-   {cSetFontFunction,                   6038, fftBoolean,   1, &paramsSetFont[0],            0, 0},
-   {cUnsetFontFunction,                 6039, 0,            0, 0,                            0, 0},
-   {cSetFontNameFunction,               6040, fftBoolean,   1, &paramsSetFontName[0],        0, 0},
-   {cSetFontSizeFunction,               6041, fftBoolean,   1, &paramsSetFontSize[0],        0, 0},
-   {cSetFontColorFunction,              6042, fftBoolean,   1, &paramsSetFontColor[0],       0, 0},
-   {cSetFontItalicFunction,             6043, fftBoolean,   1, &paramsSetFontItalicBoldUnderline[0], 0, 0},
-   {cSetFontBoldFunction,               6044, fftBoolean,   1, &paramsSetFontItalicBoldUnderline[0], 0, 0},
-   {cSetFontUnderlineFunction,          6045, fftBoolean,   1, &paramsSetFontItalicBoldUnderline[0], 0, 0},
-   {cSetFormatFontFunction,             6046, fftBoolean,   1, &paramsSetFormatFont[0],              0, 0},
-   {cSetDisplayGridLinesFunction,       6047, fftBoolean,   1, &paramsSetDisplayGridLines[0],        0, 0},
-   {cSetRotationFunction,               6048, fftBoolean,   1, &paramsSetRotation[0],                0, 0},
-   {cGetActiveSheetFunction,            6049, fftBoolean,   1, &paramsGetActiveSheet[0],             0, 0},
-   {cGetActiveSheetIndexFunction,       6050, fftBoolean,   1, &paramsGetActiveSheetIndex[0],        0, 0},
-   {cGetFirstRowFunction,               6051, fftBoolean,   1, &paramsGetRow[0],                     0, 0},
-   {cGetLastRowFunction,                6052, fftBoolean,   1, &paramsGetRow[0],                     0, 0},
-   {cGetFirstColFunction,               6053, fftBoolean,   1, &paramsGetCol[0],                     0, 0},
-   {cGetLastColFunction,                6054, fftBoolean,   1, &paramsGetCol[0],                     0, 0}
+   {cCreateBookFunction,                6000, fftBoolean,   0, 0, 0, 0},
+   {cCreateXMLBookFunction,             6001, fftBoolean,   0, 0, 0, 0},
+   {cReleaseBookFunction,               6002, 0,            0, 0, 0, 0},
+   {cSaveBookFunction,                  6003, fftBoolean,   std::size(paramsSaveBook), paramsSaveBook, 0, 0},
+   {cAddSheetFunction,                  6004, fftBoolean,   std::size(paramsAddSheet), paramsAddSheet, 0, 0},
+   {cWriteStrFunction,                  6005, fftBoolean,   std::size(paramsWriteStr), paramsWriteStr, 0, 0},
+   {cWriteNumFunction,                  6006, fftBoolean,   std::size(paramsWriteNum), paramsWriteNum, 0, 0},
+   {cWriteBoolFunction,                 6007, fftBoolean,   std::size(paramsWriteBool), paramsWriteBool, 0, 0},
+   {cWriteFormulaFunction,              6008, fftBoolean,   std::size(paramsWriteFormula), paramsWriteFormula, 0, 0},
+   {cGetErrorMessageFunction,           6009, fftCharacter, 0, 0, 0, 0},
+   {cLoadBookFunction,                  6010, fftBoolean,   std::size(paramsLoadBook), paramsLoadBook, 0, 0},
+   {cSelectSheetFunction,               6011, fftBoolean,   std::size(paramsSelectSheet), paramsSelectSheet, 0, 0},
+   {cReadStrFunction,                   6012, fftBoolean,   std::size(paramsReadStr), paramsReadStr, 0, 0},
+   {cReadNumFunction,                   6013, fftBoolean,   std::size(paramsReadNum), paramsReadNum, 0, 0},
+   {cReadBoolFunction,                  6014, fftBoolean,   std::size(paramsReadBool), paramsReadBool, 0, 0},
+   {cGetCellTypeFunction,               6015, fftBoolean,   std::size(paramsGetCellType), paramsGetCellType, 0, 0},
+   {cWriteDateFunction,                 6016, fftBoolean,   std::size(paramsWriteDate), paramsWriteDate, 0, 0},
+   {cWriteTimeFunction,                 6017, fftBoolean,   std::size(paramsWriteTime), paramsWriteTime, 0, 0},
+   {cWriteDateTimeFunction,             6018, fftBoolean,   std::size(paramsWriteDateTime), paramsWriteDateTime, 0, 0},
+   {cReadDateFunction,                  6019, fftBoolean,   std::size(paramsReadDate), paramsReadDate, 0, 0},
+   {cReadTimeFunction,                  6020, fftBoolean,   std::size(paramsReadTime), paramsReadTime, 0, 0},
+   {cReadDateTimeFunction,              6021, fftBoolean,   std::size(paramsReadDateTime), paramsReadDateTime, 0, 0},
+   {cGetSheetNamesFunction,             6022, fftBoolean,   std::size(paramsGetSheetNames), paramsGetSheetNames, 0, 0},
+   {cInsertRowFunction,                 6023, fftBoolean,   std::size(paramsInsertRow), paramsInsertRow, 0, 0},
+   {cInsertColFunction,                 6024, fftBoolean,   std::size(paramsInsertCol), paramsInsertCol, 0, 0},
+   {cSelectSheetByIndexFunction,        6025, fftBoolean,   std::size(paramsSelectSheetByIndex), paramsSelectSheetByIndex, 0, 0},
+   {cAddFormatFunction,                 6026, fftBoolean,   std::size(paramsAddFormat), paramsAddFormat, 0, 0},
+   {cSetFormatFunction,                 6027, fftBoolean,   std::size(paramsSetFormat), paramsSetFormat, 0, 0},
+   {cUnsetFormatFunction,               6028, 0,            0, 0, 0, 0},
+   {cSetAlignHFunction,                 6029, fftBoolean,   std::size(paramsSetAlignH), paramsSetAlignH, 0, 0},
+   {cSetAlignVFunction,                 6030, fftBoolean,   std::size(paramsSetAlignV), paramsSetAlignV, 0, 0},
+   {cSetBorderFunction,                 6031, fftBoolean,   std::size(paramsSetBorder), paramsSetBorder, 0, 0},
+   {cSetBorderColorFunction,            6032, fftBoolean,   std::size(paramsSetBorderColor), paramsSetBorderColor, 0, 0},
+   {cSetBorderSidesFunction,            6033, fftBoolean,   std::size(paramsSetBorderSides), paramsSetBorderSides, 0, 0},
+   {cSetPatternForegroundColorFunction, 6034, fftBoolean,   std::size(paramsSetPatternForegroundColor), paramsSetPatternForegroundColor, 0, 0},
+   {cSetPatternBackgroundColorFunction, 6035, fftBoolean,   std::size(paramsSetPatternBackgroundColor), paramsSetPatternBackgroundColor, 0, 0},
+   {cSetFillPatternFunction,            6036, fftBoolean,   std::size(paramsSetFillPattern), paramsSetFillPattern, 0, 0},
+   {cAddFontFunction,                   6037, fftBoolean,   std::size(paramsAddFont), paramsAddFont, 0, 0},
+   {cSetFontFunction,                   6038, fftBoolean,   std::size(paramsSetFont), paramsSetFont, 0, 0},
+   {cUnsetFontFunction,                 6039, 0,            0, 0, 0, 0},
+   {cSetFontNameFunction,               6040, fftBoolean,   std::size(paramsSetFontName), paramsSetFontName, 0, 0},
+   {cSetFontSizeFunction,               6041, fftBoolean,   std::size(paramsSetFontSize), paramsSetFontSize, 0, 0},
+   {cSetFontColorFunction,              6042, fftBoolean,   std::size(paramsSetFontColor), paramsSetFontColor, 0, 0},
+   {cSetFontItalicFunction,             6043, fftBoolean,   std::size(paramsSetFontItalic), paramsSetFontItalic, 0, 0},
+   {cSetFontBoldFunction,               6044, fftBoolean,   std::size(paramsSetFontBold), paramsSetFontBold, 0, 0},
+   {cSetFontUnderlineFunction,          6045, fftBoolean,   std::size(paramsSetFontUnderline), paramsSetFontUnderline, 0, 0},
+   {cSetFormatFontFunction,             6046, fftBoolean,   std::size(paramsSetFormatFont), paramsSetFormatFont, 0, 0},
+   {cSetDisplayGridLinesFunction,       6047, fftBoolean,   std::size(paramsSetDisplayGridLines), paramsSetDisplayGridLines, 0, 0},
+   {cSetRotationFunction,               6048, fftBoolean,   std::size(paramsSetRotation), paramsSetRotation, 0, 0},
+   {cGetActiveSheetFunction,            6049, fftBoolean,   std::size(paramsGetActiveSheet), paramsGetActiveSheet, 0, 0},
+   {cGetActiveSheetIndexFunction,       6050, fftBoolean,   std::size(paramsGetActiveSheetIndex), paramsGetActiveSheetIndex, 0, 0},
+   {cGetFirstRowFunction,               6051, fftBoolean,   std::size(paramsGetFirstRow), paramsGetFirstRow, 0, 0},
+   {cGetLastRowFunction,                6052, fftBoolean,   std::size(paramsGetLastRow), paramsGetLastRow, 0, 0},
+   {cGetFirstColFunction,               6053, fftBoolean,   std::size(paramsGetFirstCol), paramsGetFirstCol, 0, 0},
+   {cGetLastColFunction,                6054, fftBoolean,   std::size(paramsGetLastCol), paramsGetLastCol, 0, 0}
 };
 
-#define cFuncs_Count (sizeof(libXLFuncs) / sizeof(libXLFuncs[0]))
+constexpr qshort cFuncs_Count = static_cast<qshort>(std::size(libXLFuncs));
 
 /*
 **  DLL entry point
@@ -269,7 +394,7 @@ extern "C" LRESULT OMNISWNDPROC MCWLibXLWndProc(HWND hwnd, UINT Msg, WPARAM wPar
          return EXT_FLAG_LOADED | EXT_FLAG_ALWAYS_USABLE | EXT_FLAG_REMAINLOADED | EXT_FLAG_NVOBJECTS;
 
       case ECM_GETOBJECT:
-         return ECOreturnObjects(gInstLib, eci, &libXLObjects[0], cObject_Count);
+         return ECOreturnObjects(gInstLib, eci, libXLObjects, cObjects_Count);
 
       case ECM_OBJCONSTRUCT:
          if (eci->mCompId == cObject_LibXL) {
@@ -298,7 +423,7 @@ extern "C" LRESULT OMNISWNDPROC MCWLibXLWndProc(HWND hwnd, UINT Msg, WPARAM wPar
 
       case ECM_GETMETHODNAME:
          if (eci->mCompId == cObject_LibXL)
-            return ECOreturnMethods(gInstLib, eci, &libXLFuncs[0], cFuncs_Count);
+            return ECOreturnMethods(gInstLib, eci, libXLFuncs, cFuncs_Count);
 
          return qtrue;
 

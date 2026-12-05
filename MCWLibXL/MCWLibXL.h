@@ -13,9 +13,7 @@ const qlong RES_CONST_PREFIX = 19999;   // Resource id of the constant prefix
 const qlong RES_CONST_START = 20000;    // Resource id of the start of the constants
 const qlong RES_CONST_END = 20103;      // Resource id of the end of the constants
 
-const qshort 
-    cObject_Count = 1,
-    cObject_LibXL = 1;
+const qshort cObject_LibXL = 1;
 
 const qlong 
     cCreateBookFunction = 1,
