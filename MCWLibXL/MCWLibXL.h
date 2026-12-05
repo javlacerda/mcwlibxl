@@ -6,7 +6,7 @@
 #include "libxl/include/libxl.h"
 
 const qshort OMNIS_VERSION_MAJOR = 1;
-const qshort OMNIS_VERSION_MINOR = 4;
+const qshort OMNIS_VERSION_MINOR = 5;
 
 const qshort LIB_RES_NAME = 1000;
 const qlong RES_CONST_PREFIX = 19999;   // Resource id of the constant prefix

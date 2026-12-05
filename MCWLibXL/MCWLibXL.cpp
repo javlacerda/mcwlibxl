@@ -169,6 +169,33 @@ ECOparam paramsSetRotation[] =
    {7056, fftInteger,   0, 0}
 };
 
+ECOparam paramsGetCellType[] =
+{
+   {7010, fftInteger,   0, 0},
+   {7011, fftInteger,   0, 0},
+   {7057, fftInteger,   0, 0}
+};
+
+ECOparam paramsGetActiveSheet[] =
+{
+   {7058, fftCharacter, 0, 0}
+};
+
+ECOparam paramsGetActiveSheetIndex[] =
+{
+   {7059, fftInteger,   0, 0}
+};
+
+ECOparam paramsGetRow[] =
+{
+   {7060, fftInteger,   0, 0}
+};
+
+ECOparam paramsGetCol[] =
+{
+   {7061, fftInteger,   0, 0}
+};
+
 ECOmethodEvent libXLFuncs[] =
 {
    {cCreateBookFunction,                6000, fftBoolean,   1, &libXLParams[0],              0, 0},
@@ -186,7 +213,7 @@ ECOmethodEvent libXLFuncs[] =
    {cReadStrFunction,                   6012, fftBoolean,   3, &libXLParams[1],              0, 0},
    {cReadNumFunction,                   6013, fftBoolean,   3, &libXLParams[4],              0, 0},
    {cReadBoolFunction,                  6014, fftBoolean,   3, &libXLParams[7],              0, 0},
-   {cGetCellTypeFunction,               6015, fftBoolean,   2, &libXLParams[10],             0, 0},
+   {cGetCellTypeFunction,               6015, fftBoolean,   3, &paramsGetCellType[0],        0, 0},
    {cWriteDateFunction,                 6016, fftBoolean,   5, &libXLParams[12],             0, 0},
    {cWriteTimeFunction,                 6017, fftBoolean,   5, &libXLParams[17],             0, 0},
    {cWriteDateTimeFunction,             6018, fftBoolean,   8, &libXLParams[22],             0, 0},
@@ -220,12 +247,12 @@ ECOmethodEvent libXLFuncs[] =
    {cSetFormatFontFunction,             6046, fftBoolean,   1, &paramsSetFormatFont[0],              0, 0},
    {cSetDisplayGridLinesFunction,       6047, fftBoolean,   1, &paramsSetDisplayGridLines[0],        0, 0},
    {cSetRotationFunction,               6048, fftBoolean,   1, &paramsSetRotation[0],                0, 0},
-   {cGetActiveSheetFunction,            6049, fftBoolean,   0, 0,                                    0, 0},
-   {cGetActiveSheetIndexFunction,       6050, fftBoolean,   0, 0,                                    0, 0},
-   {cGetFirstRowFunction,               6051, fftBoolean,   0, 0,                                    0, 0},
-   {cGetLastRowFunction,                6052, fftBoolean,   0, 0,                                    0, 0},
-   {cGetFirstColFunction,               6053, fftBoolean,   0, 0,                                    0, 0},
-   {cGetLastColFunction,                6054, fftBoolean,   0, 0,                                    0, 0}
+   {cGetActiveSheetFunction,            6049, fftBoolean,   1, &paramsGetActiveSheet[0],             0, 0},
+   {cGetActiveSheetIndexFunction,       6050, fftBoolean,   1, &paramsGetActiveSheetIndex[0],        0, 0},
+   {cGetFirstRowFunction,               6051, fftBoolean,   1, &paramsGetRow[0],                     0, 0},
+   {cGetLastRowFunction,                6052, fftBoolean,   1, &paramsGetRow[0],                     0, 0},
+   {cGetFirstColFunction,               6053, fftBoolean,   1, &paramsGetCol[0],                     0, 0},
+   {cGetLastColFunction,                6054, fftBoolean,   1, &paramsGetCol[0],                     0, 0}
 };
 
 #define cFuncs_Count (sizeof(libXLFuncs) / sizeof(libXLFuncs[0]))
@@ -1012,20 +1039,22 @@ qbool CLibXL::readStr(EXTCompInfo *pEci)
          valor = ss.str();
          break;
       }
-      case libxl::CELLTYPE_STRING:
-         valor = sheet->readStr(lin - 1, col - 1);
-         if (!verifErrorMessage()) {
+      case libxl::CELLTYPE_STRING: {
+         const wchar_t *valorTmp = sheet->readStr(lin - 1, col - 1);
+         if (!valorTmp || !verifErrorMessage()) {
             calcMsgErro();
             return qfalse;
          }
+
+         valor = valorTmp;
          break;
+      }
       case libxl::CELLTYPE_BOOLEAN: {
          bool valorTmp = sheet->readBool(lin - 1, col - 1);
          if (!verifErrorMessage()) {
             calcMsgErro();
             return qfalse;
          }
-         break;
 
          valor = (valorTmp) ? L"1" : L"0";
          break;
@@ -1269,8 +1298,10 @@ qbool CLibXL::getCellType(EXTCompInfo *pEci)
    int lin;
    int col;
 
-   if (!getIntFromEXTCompInfo(pEci, 1, lin) || !getIntFromEXTCompInfo(pEci, 2, col))
+   if (!getIntFromEXTCompInfo(pEci, 1, lin) || !getIntFromEXTCompInfo(pEci, 2, col)) {
+      m_errorMessage = "Cannot determine the cell type because not all parameters were provided.";
       return qfalse;
+   }
 
    libxl::CellType ct = sheet->cellType(lin - 1, col - 1);
    int valor;
@@ -1299,7 +1330,11 @@ qbool CLibXL::getCellType(EXTCompInfo *pEci)
          break;
    }
 
-   intToEXTCompInfo(valor, pEci, 3);
+   if (!intToEXTCompInfo(valor, pEci, 3)) {
+      m_errorMessage = "Cannot determine the cell type because not all parameters were provided.";
+      return qfalse;
+   }
+
    return qtrue;
 }
 
@@ -2333,6 +2368,16 @@ qbool CLibXL::setRotation(EXTCompInfo *pEci)
    }
 
    if (!formatDateAct->setRotation(rotation)) {
+      calcMsgErro();
+      return qfalse;
+   }
+
+   if (!formatTimeAct->setRotation(rotation)) {
+      calcMsgErro();
+      return qfalse;
+   }
+
+   if (!formatDateTimeAct->setRotation(rotation)) {
       calcMsgErro();
       return qfalse;
    }

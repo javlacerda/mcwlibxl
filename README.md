@@ -46,12 +46,12 @@
 
 | Method | Signature | Description |
 |---|---|---|
-| `$readstr` | `$readstr(row,col,text)` | Reads a string from a cell |
+| `$readstr` | `$readstr(row,col,text)` | Reads a cell as text (numbers and booleans are converted to text) |
 | `$readnum` | `$readnum(row,col,num)` | Reads a numeric value from a cell |
 | `$readbool` | `$readbool(row,col,bool)` | Reads a boolean value from a cell |
 | `$readdate` | `$readdate(row,col,day,month,year)` | Reads a date from a cell |
 | `$readtime` | `$readtime(row,col,hours,minutes,seconds)` | Reads a time from a cell |
-| `$readdatetime` | `$readdatetime(row,col,year,month,day,hours,minutes,seconds)` | Reads a date/time from a cell |
+| `$readdatetime` | `$readdatetime(row,col,day,month,year,hours,minutes,seconds)` | Reads a date/time from a cell |
 | `$getcelltype` | `$getcelltype(row,col,celltype)` | Returns the data type of a cell (see Cell Type Constants) |
 
 ### Writing Cells
@@ -64,7 +64,7 @@
 | `$writeformula` | `$writeformula(row,col,formula)` | Writes a formula to a cell |
 | `$writedate` | `$writedate(row,col,day,month,year)` | Writes a date to a cell |
 | `$writetime` | `$writetime(row,col,hours,minutes,seconds)` | Writes a time to a cell |
-| `$writedatetime` | `$writedatetime(row,col,year,month,day,hours,minutes,seconds)` | Writes a date/time to a cell |
+| `$writedatetime` | `$writedatetime(row,col,day,month,year,hours,minutes,seconds)` | Writes a date/time to a cell |
 
 ### Navigation
 
@@ -176,7 +176,7 @@ All constants are prefixed with `kMCW`.
 | `kMCWFillPatternRevDiagStripe` | 7 | Reverse diagonal stripes |
 | `kMCWFillPatternDiagStripe` | 8 | Diagonal stripes |
 | `kMCWFillPatternDiagCrossHatch` | 9 | Diagonal crosshatch |
-| `kMCWFillPatternThickCrossHatch` | 10 | Thick crosshatch |
+| `kMCWFillPatternThickDiagCrossHatch` | 10 | Thick diagonal crosshatch |
 | `kMCWFillPatternThinHorStripe` | 11 | Thin horizontal stripes |
 | `kMCWFillPatternThinVerStripe` | 12 | Thin vertical stripes |
 | `kMCWFillPatternThinRevDiagStripe` | 13 | Thin reverse diagonal stripes |
