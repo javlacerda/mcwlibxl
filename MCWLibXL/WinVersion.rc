@@ -1,8 +1,8 @@
 #include <winver.h>
 
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION     2026,01,21
-PRODUCTVERSION  2026,01,21
+FILEVERSION     2026,12,05
+PRODUCTVERSION  2026,12,05
 FILEOS          VOS_NT_WINDOWS32
 FILETYPE        VFT_DLL
 FILESUBTYPE     VFT2_UNKNOWN
@@ -16,8 +16,8 @@ BEGIN
              VALUE "FileDescription", "Interface para a biblioteca LibXL de processamento de ficheiros Excel\0"
              VALUE "LegalCopyright",  "Copyright 2025 (c) Prozis.Tech, S. A.\0"
              VALUE "ProductName",     "GM - Gestão Macwin\0"
-             VALUE "ProductVersion",  "2026.01.21\0"
-             VALUE "FileVersion",     "2026.01.21\0"
+             VALUE "ProductVersion",  "2026.12.05\0"
+             VALUE "FileVersion",     "2026.12.05\0"
              VALUE "InternalName",    "MCWLibXL\0"
          END
      END
