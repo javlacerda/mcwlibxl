@@ -19,6 +19,7 @@
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="MCWLibXL.rc" />
+    <ResourceCompile Include="WinVersion.rc" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MCWLibXL.h" />
