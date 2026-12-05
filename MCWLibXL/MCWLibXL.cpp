@@ -6,6 +6,7 @@
 #include <sstream>
 #include <iomanip>
 #include <iterator>
+#include <locale>
 
 #include "basics.h"
 #include "dmconst.he"
@@ -812,7 +813,23 @@ void CLibXL::releaseBook()
 }
 
 /*
-** Select a sheet in the book by name
+** Convert a string to uppercase, including accented characters.
+** Uses the user's locale without changing the global locale of the Omnis process.
+*/
+static std::wstring toUpper(const std::wstring &text)
+{
+   static const std::locale loc("");
+   std::wstring result = text;
+
+   std::transform(result.begin(), result.end(), result.begin(), [](wchar_t ch) {
+      return std::toupper(ch, loc);
+   });
+
+   return result;
+}
+
+/*
+** Select a sheet in the book by name (case-insensitive)
 */
 qbool CLibXL::selectSheet(EXTCompInfo *pEci)
 {
@@ -825,21 +842,21 @@ qbool CLibXL::selectSheet(EXTCompInfo *pEci)
       return qfalse;
    }
 
-   sheet = NULL;
-   std::transform(nome.begin(), nome.end(), nome.begin(), ::toupper);
+   sheet = nullptr;
+   const std::wstring nomeUpper = toUpper(nome);
 
    for (int i = 0; i < book->sheetCount(); ++i) {
       libxl::Sheet *sheetTmp = book->getSheet(i);
-      std::wstring nomeTmp = sheetTmp->name();
-      std::transform(nomeTmp.begin(), nomeTmp.end(), nomeTmp.begin(), ::toupper);
+      if (!sheetTmp || !sheetTmp->name())
+         continue;
 
-      if (nomeTmp == nome) {
+      if (nomeUpper == toUpper(sheetTmp->name())) {
          sheet = sheetTmp;
          break;
       }
    }
 
-   if (sheet == NULL) {
+   if (!sheet) {
       m_errorMessage = "Sheet not found.";
       return qfalse;
    }
@@ -1160,7 +1177,7 @@ qbool CLibXL::readStr(EXTCompInfo *pEci)
          }
 
          std::wstringstream ss;
-         ss << std::fixed << std::setprecision(6) << valorTmp;
+         ss << std::setprecision(15) << valorTmp;   // 15 significant digits, like Excel
          valor = ss.str();
          break;
       }
